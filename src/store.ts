@@ -29,17 +29,19 @@ class AppStore {
   get boardThickness() { return this.boardThicknessInches * INCH_TO_METER; }
 
   setCabinetCount(count: number) {
-    this.cabinetCount = Math.max(1, Math.min(10, count));
+    this.cabinetCount = Math.max(1, Math.min(100, count));
   }
 
   getShelfPosition(cabinetIndex: number, shelfIndex: number): THREE.Vector3 {
     const spacing = this.cabinetWidth + (4 * INCH_TO_METER); // 4 inch gap
     const startX = -((this.cabinetCount - 1) * spacing) / 2;
     const x = startX + cabinetIndex * spacing;
-    
+
+    // There are 5 shelves + top/bottom = 7 boards total.
+    // This creates 6 equal vertical spaces.
     const verticalGap = (this.cabinetHeight - this.boardThickness) / 6;
     const y = -(this.cabinetHeight / 2) + (shelfIndex + 1) * verticalGap;
-    
+
     return new THREE.Vector3(x, y, 0);
   }
 

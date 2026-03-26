@@ -7,7 +7,7 @@ interface CabinetProps {
 
 export const Cabinet = observer(({ index }: CabinetProps) => {
   const { cabinetWidth, cabinetHeight, cabinetDepth, boardThickness } = store;
-  
+
   // Calculate spacing between cabinets
   const spacing = cabinetWidth + 0.1;
   const startX = -((store.cabinetCount - 1) * spacing) / 2;
@@ -38,20 +38,41 @@ export const Cabinet = observer(({ index }: CabinetProps) => {
 
       {/* Bottom Board */}
       <mesh position={[0, -cabinetHeight / 2 + boardThickness / 2, 0]}>
-        <boxGeometry args={[cabinetWidth - boardThickness * 2, boardThickness, cabinetDepth - boardThickness]} />
+        <boxGeometry
+          args={[
+            cabinetWidth - boardThickness * 2,
+            boardThickness,
+            cabinetDepth - boardThickness,
+          ]}
+        />
         <meshStandardMaterial color="#ffffff" />
       </mesh>
 
       {/* Top Board */}
       <mesh position={[0, cabinetHeight / 2 - boardThickness / 2, 0]}>
-        <boxGeometry args={[cabinetWidth - boardThickness * 2, boardThickness, cabinetDepth - boardThickness]} />
+        <boxGeometry
+          args={[
+            cabinetWidth - boardThickness * 2,
+            boardThickness,
+            cabinetDepth - boardThickness,
+          ]}
+        />
         <meshStandardMaterial color="#ffffff" />
       </mesh>
 
       {/* 5 Intermediate Shelves */}
       {Array.from({ length: 5 }).map((_, i) => (
-        <mesh key={i} position={[0, -(cabinetHeight / 2) + (i + 1) * verticalGap, 0]}>
-          <boxGeometry args={[cabinetWidth - boardThickness * 2, boardThickness, cabinetDepth - boardThickness]} />
+        <mesh
+          key={i}
+          position={[0, -(cabinetHeight / 2) + (i + 1) * verticalGap, 0]}
+        >
+          <boxGeometry
+            args={[
+              cabinetWidth - boardThickness * 2,
+              boardThickness,
+              cabinetDepth - boardThickness,
+            ]}
+          />
           <meshStandardMaterial color="#ffffff" />
         </mesh>
       ))}

@@ -1,38 +1,42 @@
 import { makeAutoObservable } from "mobx";
 import * as THREE from "three";
 
+export const INCH_TO_METER = 0.0254;
+
 export interface ShelfPosition {
   cabinetIndex: number;
-  shelfIndex: number; // 0 to 4 for the intermediate shelves
+  shelfIndex: number;
   position: THREE.Vector3;
 }
 
 class AppStore {
   cabinetCount = 3;
   
-  // Cabinet Dimensions (meters)
-  cabinetWidth = 0.8;
-  cabinetHeight = 2.0;
-  cabinetDepth = 0.4;
-  boardThickness = 0.02;
+  // Cabinet Dimensions (inches)
+  cabinetWidthInches = 30;
+  cabinetHeightInches = 80;
+  cabinetDepthInches = 16;
+  boardThicknessInches = 0.75;
 
   constructor() {
     makeAutoObservable(this);
   }
 
+  // Getters for meter values
+  get cabinetWidth() { return this.cabinetWidthInches * INCH_TO_METER; }
+  get cabinetHeight() { return this.cabinetHeightInches * INCH_TO_METER; }
+  get cabinetDepth() { return this.cabinetDepthInches * INCH_TO_METER; }
+  get boardThickness() { return this.boardThicknessInches * INCH_TO_METER; }
+
   setCabinetCount(count: number) {
     this.cabinetCount = Math.max(1, Math.min(10, count));
   }
 
-  // Helper to get the world position of a specific intermediate shelf center
-  // shelfIndex is 0-4 (the 5 shelves in between)
   getShelfPosition(cabinetIndex: number, shelfIndex: number): THREE.Vector3 {
-    const spacing = this.cabinetWidth + 0.1;
+    const spacing = this.cabinetWidth + (4 * INCH_TO_METER); // 4 inch gap
     const startX = -((this.cabinetCount - 1) * spacing) / 2;
     const x = startX + cabinetIndex * spacing;
     
-    // There are 5 shelves + top/bottom = 7 boards total.
-    // This creates 6 equal vertical spaces.
     const verticalGap = (this.cabinetHeight - this.boardThickness) / 6;
     const y = -(this.cabinetHeight / 2) + (shelfIndex + 1) * verticalGap;
     

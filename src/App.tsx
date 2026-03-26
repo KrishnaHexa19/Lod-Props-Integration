@@ -43,6 +43,25 @@ const App = observer(() => {
                   </button>
                 </div>
               </div>
+
+              <div className="pt-4 space-y-3 border-t border-neutral-100">
+                <div className="flex justify-between text-xs">
+                  <span className="text-neutral-500">Width</span>
+                  <span className="font-medium">{store.cabinetWidthInches}"</span>
+                </div>
+                <div className="flex justify-between text-xs">
+                  <span className="text-neutral-500">Height</span>
+                  <span className="font-medium">{store.cabinetHeightInches}"</span>
+                </div>
+                <div className="flex justify-between text-xs">
+                  <span className="text-neutral-500">Depth</span>
+                  <span className="font-medium">{store.cabinetDepthInches}"</span>
+                </div>
+                <div className="flex justify-between text-xs">
+                  <span className="text-neutral-500">Board Thickness</span>
+                  <span className="font-medium">{store.boardThicknessInches}"</span>
+                </div>
+              </div>
             </div>
           </section>
         </div>

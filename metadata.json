@@ -1,0 +1,5 @@
+{
+  "name": "MobX + R3F Starter Pack",
+  "description": "A starter template integrating React, TypeScript, MobX for state management, and React Three Fiber for 3D graphics.",
+  "requestFramePermissions": []
+}
